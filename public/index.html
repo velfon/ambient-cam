@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ambient Cam — 時間を横軸にするカメラ</title>
+<meta name="description" content="カメラ映像の中央1pxの列だけを、フレームごとに横へ並べていくスリットスキャンカメラ。できあがる写真の横軸は場所ではなく時間です。">
+<meta name="theme-color" content="#101319">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101319'/%3E%3Crect x='15' y='4' width='2' height='24' fill='%23F5A65B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="bar">
+    <span class="nameplate">Ambient&nbsp;Cam</span>
+    <span class="status" id="status" data-state="idle">
+      <i class="led" aria-hidden="true"></i><span id="statusText">待機中</span>
+    </span>
+  </header>
+
+  <main class="stage">
+
+    <!-- ── 導入：アプリそのものの縮小模型が動く ───────────────── -->
+    <section class="intro" id="intro">
+      <figure class="demo" aria-label="仕組みの図解：中央の列だけが下の帯に積み上がっていきます">
+        <canvas id="demoScene" class="demo-scene"></canvas>
+        <canvas id="demoStrip" class="demo-strip"></canvas>
+        <figcaption><span>中央の1列</span><span class="ax">時間 →</span></figcaption>
+      </figure>
+
+      <h1>中央の1列を、<br>時間の順に並べる。</h1>
+      <p class="lede">カメラのまん中にある幅1pxの列だけを、フレームごとに切り出して右へ足していきます。できあがる1枚の横軸は、場所ではなく時間です。</p>
+
+      <button class="btn btn-primary" id="startCam" type="button">カメラを開始</button>
+      <p class="fine" id="introNote">映像は端末の中だけで処理します。どこにも送信しません。</p>
+    </section>
+
+    <!-- ── 撮影 ─────────────────────────────────────────── -->
+    <section class="live" id="live" hidden>
+      <div class="viewfinder" id="vf">
+        <video id="video" playsinline muted autoplay disablepictureinpicture></video>
+        <div class="slit" id="slit" aria-hidden="true"></div>
+        <div class="vf-tag"><span id="srcTag">—</span></div>
+      </div>
+
+      <div class="feed">
+        <canvas id="preview" class="feed-strip"></canvas>
+        <div class="feed-empty" id="feedEmpty">記録を開始すると、ここに時間が溜まります</div>
+        <canvas id="ruler" class="feed-ruler"></canvas>
+      </div>
+
+      <dl class="readout">
+        <div><dt>経過</dt><dd id="roTime">0.0<small>s</small></dd></div>
+        <div><dt>列数</dt><dd id="roCols">0<small>px</small></dd></div>
+        <div><dt>実測</dt><dd id="roFps">—<small>/s</small></dd></div>
+      </dl>
+
+      <div class="controls">
+        <button class="btn btn-record" id="recBtn" type="button" aria-pressed="false">
+          <i class="dot" aria-hidden="true"></i><span id="recLabel">記録を開始</span>
+        </button>
+        <div class="subrow">
+          <button class="btn btn-ghost" id="flipBtn" type="button">カメラ切替</button>
+          <div class="seg" role="group" aria-label="スリット幅">
+            <span class="seg-label">スリット幅</span>
+            <button type="button" data-w="1" class="on">1</button>
+            <button type="button" data-w="2">2</button>
+            <button type="button" data-w="4">4</button>
+            <button type="button" data-w="8">8</button>
+            <span class="seg-unit">px</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 結果 ─────────────────────────────────────────── -->
+    <section class="result" id="result" hidden>
+      <div class="result-view" id="resultView" data-zoom="fit"></div>
+      <div class="result-meta">
+        <span id="resultMeta"></span>
+        <button class="btn btn-ghost" id="zoomBtn" type="button" aria-pressed="false">等倍</button>
+      </div>
+      <div class="controls">
+        <button class="btn btn-primary" id="saveBtn" type="button">画像を保存</button>
+        <div class="subrow">
+          <button class="btn btn-ghost" id="backBtn" type="button">撮影に戻る</button>
+          <button class="btn btn-ghost btn-warn" id="clearBtn" type="button">記録を消去</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <p class="alert" id="alert" role="alert" hidden></p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
