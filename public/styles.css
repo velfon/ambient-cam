@@ -134,6 +134,19 @@ button{ font:inherit; color:inherit; }
   font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; color:var(--bone);
   background:rgb(8 10 14 / .62); padding:4px 7px; border-radius:2px;
 }
+.vf-tag .warn{ color:var(--hot); }
+
+.vf-flip{
+  position:absolute; top:10px; right:10px;
+  width:40px; height:40px; padding:0; border-radius:50%;
+  display:grid; place-items:center; cursor:pointer;
+  color:var(--bone); background:rgb(8 10 14 / .55);
+  border:1px solid rgb(236 230 218 / .22);
+}
+.vf-flip svg{ width:20px; height:20px; }
+.vf-flip:active{ background:rgb(8 10 14 / .85); }
+.vf-flip:disabled{ opacity:.3; }
+.vf-flip:focus-visible{ outline:2px solid var(--sig); outline-offset:2px; }
 
 /* 記録帯＝紙送り。右端が「いま」 */
 .feed{
@@ -177,17 +190,24 @@ button{ font:inherit; color:inherit; }
 .btn-record:disabled{ opacity:.4; }
 
 .subrow{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.optrow{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.hint{
+  margin:0; font-family:var(--mono); font-size:10px; line-height:1.55; color:var(--dim);
+}
 
 .seg{ display:flex; align-items:center; gap:1px; }
 .seg-label,.seg-unit{
-  font-family:var(--mono); font-size:9px; letter-spacing:.13em; text-transform:uppercase; color:var(--dim);
+  font-family:var(--mono); font-size:9px; letter-spacing:.11em; text-transform:uppercase; color:var(--dim);
+  flex:0 0 auto;
 }
-.seg-label{ margin-right:8px; }
-.seg-unit{ margin-left:6px; }
+.seg-label{ margin-right:7px; }
+.seg-unit{ margin-left:5px; }
 .seg button{
   appearance:none; border:1px solid var(--hair); background:transparent; color:var(--dim);
-  font-family:var(--mono); font-size:12px; width:32px; height:32px; cursor:pointer;
+  font-family:var(--mono); font-size:12px; min-width:32px; padding:0 8px; height:32px; cursor:pointer;
+  white-space:nowrap;
 }
+.seg[data-group="mode"] button{ font-family:var(--sans); font-size:12.5px; font-variation-settings:'wdth' 100,'wght' 500; }
 .seg button + button{ border-left:none; }
 .seg button:first-of-type{ border-radius:var(--r) 0 0 var(--r); }
 .seg button:last-of-type{ border-radius:0 var(--r) var(--r) 0; }
@@ -231,7 +251,7 @@ button{ font:inherit; color:inherit; }
   .viewfinder{ grid-column:1; grid-row:1 / 4; }
   .feed{     grid-column:2; grid-row:1; border-top:none; border-left:1px solid var(--hair); }
   .readout{  grid-column:2; grid-row:2; border-left:1px solid var(--hair); border-bottom:none; }
-  .controls{ grid-column:2; grid-row:3; border-left:1px solid var(--hair); justify-content:flex-end; }
+  .controls{ grid-column:2; grid-row:3; border-left:1px solid var(--hair); justify-content:center; }
   .feed-strip{ height:clamp(110px,26vh,190px); }
   .intro{ max-width:620px; margin:0 auto; }
 }

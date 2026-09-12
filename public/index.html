@@ -35,7 +35,7 @@
       </figure>
 
       <h1>中央の1列を、<br>時間の順に並べる。</h1>
-      <p class="lede">カメラのまん中にある幅1pxの列だけを、フレームごとに切り出して右へ足していきます。できあがる1枚の横軸は、場所ではなく時間です。</p>
+      <p class="lede">カメラのまん中にある幅1pxの列だけを、フレームごとに切り出して右へ足していきます。できあがる1枚の横軸は、場所ではなく時間です。帯に流れているぶんは、記録を開始した時点でそのまま残ります。</p>
 
       <button class="btn btn-primary" id="startCam" type="button">カメラを開始</button>
       <p class="fine" id="introNote">映像は端末の中だけで処理します。どこにも送信しません。</p>
@@ -46,36 +46,49 @@
       <div class="viewfinder" id="vf">
         <video id="video" playsinline muted autoplay disablepictureinpicture></video>
         <div class="slit" id="slit" aria-hidden="true"></div>
+        <button class="vf-flip" id="flipBtn" type="button" aria-label="カメラを切り替え">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 10a8 8 0 0 1 13.4-3.9L20 8.5"/><path d="M20 4.5v4h-4"/>
+            <path d="M20 14a8 8 0 0 1-13.4 3.9L4 15.5"/><path d="M4 19.5v-4h4"/>
+          </svg>
+        </button>
         <div class="vf-tag"><span id="srcTag">—</span></div>
       </div>
 
       <div class="feed">
         <canvas id="preview" class="feed-strip"></canvas>
-        <div class="feed-empty" id="feedEmpty">記録を開始すると、ここに時間が溜まります</div>
+        <div class="feed-empty" id="feedEmpty">映像を待っています</div>
         <canvas id="ruler" class="feed-ruler"></canvas>
       </div>
 
       <dl class="readout">
-        <div><dt>経過</dt><dd id="roTime">0.0<small>s</small></dd></div>
+        <div><dt id="roTimeLabel">遡れる</dt><dd id="roTime">0.0<small>s</small></dd></div>
         <div><dt>列数</dt><dd id="roCols">0<small>px</small></dd></div>
-        <div><dt>実測</dt><dd id="roFps">—<small>/s</small></dd></div>
+        <div><dt>送り</dt><dd id="roFps">—<small>/s</small></dd></div>
       </dl>
 
       <div class="controls">
         <button class="btn btn-record" id="recBtn" type="button" aria-pressed="false">
           <i class="dot" aria-hidden="true"></i><span id="recLabel">記録を開始</span>
         </button>
-        <div class="subrow">
-          <button class="btn btn-ghost" id="flipBtn" type="button">カメラ切替</button>
-          <div class="seg" role="group" aria-label="スリット幅">
-            <span class="seg-label">スリット幅</span>
-            <button type="button" data-w="1" class="on">1</button>
-            <button type="button" data-w="2">2</button>
-            <button type="button" data-w="4">4</button>
-            <button type="button" data-w="8">8</button>
-            <span class="seg-unit">px</span>
+
+        <div class="optrow">
+          <div class="seg" data-group="mode" role="group" aria-label="送り">
+            <span class="seg-label">送り</span>
+            <button type="button" data-mode="time" class="on">時間</button>
+            <button type="button" data-mode="motion">動き</button>
+          </div>
+          <div class="seg" data-group="expo" role="group" aria-label="露光フレーム数">
+            <span class="seg-label">露光</span>
+            <button type="button" data-expo="1" class="on">1</button>
+            <button type="button" data-expo="2">2</button>
+            <button type="button" data-expo="4">4</button>
+            <button type="button" data-expo="8">8</button>
+            <span class="seg-unit">F</span>
           </div>
         </div>
+
+        <p class="hint" id="hint"></p>
       </div>
     </section>
 
