@@ -25,6 +25,7 @@ const el = {
   saveBtn: $('#saveBtn'), backBtn: $('#backBtn'), clearBtn: $('#clearBtn'),
   resultView: $('#resultView'), resultMeta: $('#resultMeta'), zoomBtn: $('#zoomBtn'),
   status: $('#status'), statusText: $('#statusText'), alert: $('#alert'),
+  aboutBtn: $('#aboutBtn'), aboutOverlay: $('#aboutOverlay'), aboutClose: $('#aboutClose'),
 };
 
 const state = {
@@ -743,6 +744,23 @@ function resizeCanvases() {
   drawRuler();
 }
 
+/* ══ About ══════════════════════════════════════════════════════ */
+
+let aboutReturnFocus = null;
+
+function openAbout() {
+  aboutReturnFocus = document.activeElement;
+  el.aboutOverlay.hidden = false;
+  el.aboutClose.focus();
+}
+
+function closeAbout() {
+  if (el.aboutOverlay.hidden) return;
+  el.aboutOverlay.hidden = true;
+  if (aboutReturnFocus && aboutReturnFocus.focus) aboutReturnFocus.focus();
+  aboutReturnFocus = null;
+}
+
 /* ══ 導入デモ：アプリと同じ経路で合成映像をスリットスキャンする ══ */
 
 function introDemo() {
@@ -832,6 +850,11 @@ el.saveBtn.addEventListener('click', saveImage);
 el.backBtn.addEventListener('click', backToLive);
 el.clearBtn.addEventListener('click', clearRecording);
 el.zoomBtn.addEventListener('click', () => setZoom(el.resultView.dataset.zoom === 'fit' ? 'actual' : 'fit'));
+
+el.aboutBtn.addEventListener('click', openAbout);
+el.aboutClose.addEventListener('click', closeAbout);
+el.aboutOverlay.addEventListener('click', (e) => { if (e.target === el.aboutOverlay) closeAbout(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAbout(); });
 
 optionButtons('mode').forEach((b) => b.addEventListener('click', () => { if (!state.recording) applyMode(b.dataset.mode); }));
 optionButtons('expo').forEach((b) => b.addEventListener('click', () => { if (!state.recording) applyExpo(Number(b.dataset.expo)); }));

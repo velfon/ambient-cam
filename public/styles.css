@@ -259,3 +259,80 @@ button{ font:inherit; color:inherit; }
 @media (prefers-reduced-motion:reduce){
   *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
 }
+
+
+/* ── About ──────────────────────────────────────────────
+   techno-maker.lovenf.org の About と同じ組み方：角丸なし・等幅・
+   大文字トラッキングの見出し・箇条書き・ヘアラインで区切った脚注。 */
+
+.bar-right{ display:flex; align-items:center; gap:12px; }
+.about-btn{
+  appearance:none; cursor:pointer;
+  border:1px solid var(--hair); background:transparent; color:var(--dim);
+  border-radius:var(--r); padding:4px 8px;
+  font-family:var(--mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase;
+  white-space:nowrap;
+}
+.about-btn:active{ color:var(--bone); border-color:var(--dim); }
+.about-btn:focus-visible{ outline:2px solid var(--sig); outline-offset:2px; }
+
+.overlay{
+  position:fixed; inset:0; z-index:50;
+  display:flex; align-items:center; justify-content:center;
+  padding:18px;
+  background:rgb(6 7 8 / .86);
+}
+.about-box{
+  position:relative;
+  width:min(420px,100%);
+  max-height:min(720px, calc(100dvh - 36px));
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:26px 24px 20px;
+  background:var(--panel);
+  border:1px solid var(--hair);
+  border-radius:0;
+  color:var(--bone);
+  font-family:var(--mono); font-size:13px;
+}
+.about-close{
+  position:absolute; top:12px; right:12px;
+  appearance:none; cursor:pointer;
+  padding:3px 8px; line-height:1;
+  background:transparent; color:var(--bone);
+  border:1px solid var(--hair); border-radius:0;
+  font-family:var(--mono); font-size:11px;
+}
+.about-close:active{ border-color:var(--dim); }
+.about-close:focus-visible{ outline:2px solid var(--sig); outline-offset:2px; }
+
+#about-title{
+  margin:0 0 6px;
+  font-family:var(--sans); font-variation-settings:'wdth' 122,'wght' 600;
+  font-size:15px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--bone);
+}
+.about-tagline{
+  margin:0 0 12px;
+  font-size:11px; letter-spacing:.1em; line-height:1.5; color:var(--dim);
+}
+.about-list{
+  margin:0 0 16px; padding-left:18px;
+  font-size:12px; line-height:1.7; color:var(--bone);
+}
+.about-list li::marker{ color:var(--sig); }
+.about-note{
+  margin:0 0 12px;
+  font-size:11px; letter-spacing:.1em; line-height:1.6; color:var(--dim);
+}
+.about-footer{
+  display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px;
+  margin:0; padding-top:14px;
+  border-top:1px solid var(--hair);
+  font-size:11px; letter-spacing:.02em; color:var(--dim);
+}
+.about-footer strong{ color:var(--bone); font-weight:500; }
+
+/* 狭い画面では脚注を2段にして、各行を途中で折らない */
+@media (max-width:420px){
+  .about-footer{ flex-direction:column; gap:6px; font-size:10px; }
+}

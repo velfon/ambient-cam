@@ -19,9 +19,12 @@
 
   <header class="bar">
     <span class="nameplate">Ambient&nbsp;Cam</span>
-    <span class="status" id="status" data-state="idle">
-      <i class="led" aria-hidden="true"></i><span id="statusText">待機中</span>
-    </span>
+    <div class="bar-right">
+      <button class="about-btn" id="aboutBtn" type="button" aria-haspopup="dialog">ⓘ About</button>
+      <span class="status" id="status" data-state="idle">
+        <i class="led" aria-hidden="true"></i><span id="statusText">待機中</span>
+      </span>
+    </div>
   </header>
 
   <main class="stage">
@@ -111,6 +114,33 @@
   </main>
 
   <p class="alert" id="alert" role="alert" hidden></p>
+
+  <div class="overlay" id="aboutOverlay" hidden>
+    <div class="box about-box" role="dialog" aria-modal="true" aria-labelledby="about-title">
+      <button id="aboutClose" class="about-close" type="button" aria-label="閉じる">✕</button>
+      <h2 id="about-title">Ambient&nbsp;Cam</h2>
+      <p class="about-tagline">中央の1列だけを、時間の順に並べるスリットスキャンカメラ。</p>
+
+      <ul class="about-list">
+        <li>中央の幅1pxの列を、フレームごとに時間軸へ並べる</li>
+        <li>記録を押す前の数十秒も、そのまま画像に残る</li>
+        <li>記録中は露出・WB・ピントを自動で固定</li>
+        <li>露光1〜8フレームの時間積分による長時間露光</li>
+        <li>動き送り — 横に振ると歪みのないパノラマになる</li>
+        <li>PNG書き出し。共有シートから写真アプリへ保存</li>
+      </ul>
+
+      <p class="about-note">
+        映像処理はすべて端末の中で完結します。撮ったものがアップロードされたり、
+        記録されたり、どこかへ送られることはありません。
+      </p>
+
+      <div class="about-footer">
+        <span>License: MIT</span>
+        <span>© 2026 <strong>lovenf.org</strong> — all rights reserved</span>
+      </div>
+    </div>
+  </div>
 </div>
 <script src="app.js"></script>
 </body>
