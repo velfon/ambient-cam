@@ -331,8 +331,3 @@ button{ font:inherit; color:inherit; }
   font-size:11px; letter-spacing:.02em; color:var(--dim);
 }
 .about-footer strong{ color:var(--bone); font-weight:500; }
-
-/* 狭い画面では脚注を2段にして、各行を途中で折らない */
-@media (max-width:420px){
-  .about-footer{ flex-direction:column; gap:6px; font-size:10px; }
-}
