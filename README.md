@@ -100,6 +100,9 @@
 
 MIT License / © 2026 lovenf.org — 詳細は [LICENSE](LICENSE) を参照してください。
 
+同梱の書体 Archivo と Azeret Mono は SIL Open Font License 1.1 です（`public/fonts/` の OFL-*.txt）。
+書体のファイルは長期間キャッシュされるので、差し替えるときはファイル名の版番号も変えてください。
+
 ## ローカルで動かす
 
 ```bash

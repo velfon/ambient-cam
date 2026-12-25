@@ -3,7 +3,10 @@
 'use strict';
 
 const CACHE = 'ambient-cam';
-const ASSETS = ['./', 'styles.css', 'app.js', 'manifest.webmanifest', 'icon.svg'];
+const ASSETS = [
+  './', 'styles.css', 'app.js', 'manifest.webmanifest', 'icon.svg',
+  'fonts/archivo-latin-v25.woff2', 'fonts/azeret-mono-latin-v21.woff2',
+];
 
 /* addAll は1つでも失敗すると何も書かないので、新旧のファイルが混ざらない */
 async function refresh() {
