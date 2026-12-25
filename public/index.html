@@ -8,7 +8,15 @@
 <meta name="theme-color" content="#101319">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101319'/%3E%3Crect x='15' y='4' width='2' height='24' fill='%23F5A65B'/%3E%3C/svg%3E">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ambient Cam — 時間を横軸にするカメラ">
+<meta property="og:description" content="カメラ映像の中央1列だけを、時間の順に並べるスリットスキャンカメラ。">
+<meta property="og:url" content="https://ambient-cam.lovenf.org/">
+<meta property="og:image" content="https://ambient-cam.lovenf.org/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -41,6 +49,7 @@
       <p class="lede">カメラのまん中にある幅1pxの列だけを、フレームごとに切り出して右へ足していきます。できあがる1枚の横軸は、場所ではなく時間です。帯に流れているぶんは、記録を開始した時点でそのまま残ります。</p>
 
       <button class="btn btn-primary" id="startCam" type="button">カメラを開始</button>
+      <button class="btn btn-ghost" id="historyBtn" type="button" hidden>前の記録を見る</button>
       <p class="fine" id="introNote">映像は端末の中だけで処理します。どこにも送信しません。</p>
     </section>
 
@@ -56,6 +65,7 @@
           </svg>
         </button>
         <div class="vf-tag"><span id="srcTag">—</span></div>
+        <button class="vf-last" id="lastBtn" type="button" aria-label="前の記録を見る" hidden><img id="lastThumb" alt=""></button>
       </div>
 
       <div class="feed">
@@ -97,7 +107,14 @@
 
     <!-- ── 結果 ─────────────────────────────────────────── -->
     <section class="result" id="result" hidden>
-      <div class="result-view" id="resultView" data-zoom="fit"></div>
+      <div class="result-stage">
+        <div class="result-view" id="resultView" data-zoom="fit"></div>
+        <div class="shot-nav" id="shotNav" role="group" aria-label="記録の切り替え" hidden>
+          <button id="olderBtn" type="button" aria-label="ひとつ前の記録">‹</button>
+          <span id="shotPos" aria-live="polite"></span>
+          <button id="newerBtn" type="button" aria-label="ひとつ後の記録">›</button>
+        </div>
+      </div>
       <div class="result-meta">
         <span id="resultMeta"></span>
         <button class="btn btn-ghost" id="zoomBtn" type="button" aria-pressed="false">等倍</button>
@@ -126,13 +143,13 @@
         <li>記録を押す前の数十秒も、そのまま画像に残る</li>
         <li>記録中は露出・WB・ピントを自動で固定</li>
         <li>露光1〜8フレームの時間積分による長時間露光</li>
-        <li>動き送り — 横に振ると歪みのないパノラマになる</li>
+        <li>動き送り — 左右どちらに振っても歪みのないパノラマになる</li>
+        <li>直近12枚は端末内に残り、あとから開いて保存できる</li>
         <li>PNG書き出し。共有シートから写真アプリへ保存</li>
       </ul>
 
       <p class="about-note">
-        映像処理はすべて端末の中で完結します。撮ったものがアップロードされたり、
-        記録されたり、どこかへ送られることはありません。
+        映像処理はすべて端末の中で完結します。撮ったものが残るのはこの端末の中だけで、アップロードされたり、どこかへ送られることはありません。
       </p>
 
       <div class="about-footer">

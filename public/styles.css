@@ -38,6 +38,8 @@ button{ font:inherit; color:inherit; }
   height:100dvh; min-height:100dvh;
   padding-top:env(safe-area-inset-top);
   padding-bottom:env(safe-area-inset-bottom);
+  padding-left:env(safe-area-inset-left);
+  padding-right:env(safe-area-inset-right);
 }
 
 /* ── ネームプレート帯 ───────────────────────────────── */
@@ -68,10 +70,13 @@ button{ font:inherit; color:inherit; }
 /* ── 導入 ───────────────────────────────────────────── */
 .intro{
   flex:1 1 auto; min-height:0; overflow-y:auto;
-  display:flex; flex-direction:column; justify-content:center;
+  display:flex; flex-direction:column;
   gap:20px; padding:24px var(--pad) 28px;
 }
-.demo{ margin:0; }
+/* justify-content:center だと、入りきらないとき上端がスクロールで届かなくなる */
+.intro > :first-child{ margin-top:auto; }
+.intro > :last-child{ margin-bottom:auto; }
+.demo{ margin:0; flex:0 0 auto; }
 .demo-scene,.demo-strip{ display:block; width:100%; background:var(--well); }
 .demo-scene{ height:92px; border-radius:var(--r) var(--r) 0 0; }
 .demo-strip{ height:60px; border-radius:0 0 var(--r) var(--r); border-top:1px solid var(--hair); }
@@ -103,7 +108,7 @@ button{ font:inherit; color:inherit; }
 .btn-primary:active{ background:#e2934a; }
 .btn-ghost{ background:transparent; color:var(--dim); padding:10px 13px; font-size:12.5px; }
 .btn-ghost:active{ color:var(--bone); border-color:var(--dim); }
-.btn-warn:active{ color:var(--hot); border-color:var(--hot); }
+.btn-warn:active,.btn-warn.armed{ color:var(--hot); border-color:var(--hot); }
 
 /* ── 撮影 ───────────────────────────────────────────── */
 .live,.result{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
@@ -147,6 +152,16 @@ button{ font:inherit; color:inherit; }
 .vf-flip:active{ background:rgb(8 10 14 / .85); }
 .vf-flip:disabled{ opacity:.3; }
 .vf-flip:focus-visible{ outline:2px solid var(--sig); outline-offset:2px; }
+
+.vf-last{
+  position:absolute; right:10px; bottom:10px;
+  width:60px; height:44px; padding:0; overflow:hidden; cursor:pointer;
+  background:var(--well); border:1px solid rgb(236 230 218 / .55); border-radius:var(--r);
+}
+.vf-last img{ display:block; width:100%; height:100%; object-fit:cover; }
+.vf-last:active{ border-color:var(--sig); }
+.vf-last:disabled{ opacity:.3; cursor:default; }
+.vf-last:focus-visible{ outline:2px solid var(--sig); outline-offset:2px; }
 
 /* 記録帯＝紙送り。右端が「いま」 */
 .feed{
@@ -216,6 +231,21 @@ button{ font:inherit; color:inherit; }
 .seg button:focus-visible{ outline:2px solid var(--sig); outline-offset:1px; }
 
 /* ── 結果 ───────────────────────────────────────────── */
+.result-stage{ position:relative; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
+.shot-nav{
+  position:absolute; left:50%; bottom:12px; transform:translateX(-50%);
+  display:flex; align-items:center;
+  background:rgb(8 10 14 / .78); border:1px solid var(--hair); border-radius:var(--r);
+  font-family:var(--mono); font-size:11px; font-variant-numeric:tabular-nums; color:var(--bone);
+}
+.shot-nav span{ min-width:58px; text-align:center; }
+.shot-nav button{
+  appearance:none; width:44px; height:40px; padding:0; border:none; background:transparent; color:var(--bone);
+  font-size:20px; line-height:1; cursor:pointer;
+}
+.shot-nav button:active{ color:var(--sig); }
+.shot-nav button:disabled{ opacity:.28; cursor:default; }
+.shot-nav button:focus-visible{ outline:2px solid var(--sig); outline-offset:-2px; }
 .result-view{
   flex:1 1 auto; min-height:0;
   background:var(--well);
@@ -254,6 +284,40 @@ button{ font:inherit; color:inherit; }
   .controls{ grid-column:2; grid-row:3; border-left:1px solid var(--hair); justify-content:center; }
   .feed-strip{ height:clamp(110px,26vh,190px); }
   .intro{ max-width:620px; margin:0 auto; }
+}
+
+/* ── スマホ横持ち：高さが足りないので、映像と計器を左右に分ける ── */
+@media (orientation:landscape) and (max-height:520px) and (min-width:520px){
+  .bar{ padding:7px var(--pad) 6px; }
+
+  .intro{
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:24px; row-gap:12px;
+    grid-template-rows:1fr auto auto auto auto 1fr; max-width:none; margin:0; padding:14px var(--pad);
+  }
+  .intro > *{ grid-column:2; }
+  .intro > :first-child,.intro > :last-child{ margin-block:0; }
+  .intro .demo{ grid-column:1; grid-row:1 / -1; align-self:center; }
+  .intro h1{ grid-row:2; font-size:24px; }
+  .intro .lede{ grid-row:3; font-size:12px; line-height:1.6; }
+  .intro .btn-primary{ grid-row:4; padding:13px; }
+  .intro #historyBtn{ grid-row:5; }
+  .intro .fine{ grid-row:6; }
+
+  .live{ display:grid; grid-template-columns:minmax(0,1fr) minmax(270px,42%); grid-template-rows:auto auto 1fr; }
+  .viewfinder{ grid-column:1; grid-row:1 / 4; }
+  .feed{     grid-column:2; grid-row:1; border-top:none; border-left:1px solid var(--hair); }
+  .readout{  grid-column:2; grid-row:2; border-left:1px solid var(--hair); }
+  .controls{ grid-column:2; grid-row:3; border-left:1px solid var(--hair); justify-content:center; padding:8px 12px; gap:8px; }
+  .feed-strip{ height:clamp(48px,20vh,96px); }
+  .readout > div{ padding:4px 10px; }
+  .readout dd{ margin-top:1px; font-size:14px; }
+  .live .btn-record{ padding:12px; }
+  .optrow{ gap:8px; }
+  .hint{ display:none; }
+
+  .result .controls{ flex-direction:row; border-left:none; }
+  .result .btn-primary{ width:auto; flex:1 1 auto; padding:12px; }
+  .result .subrow{ flex:0 0 auto; }
 }
 
 @media (prefers-reduced-motion:reduce){
